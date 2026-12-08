@@ -211,7 +211,6 @@ Verification records include:
 
 - `imported_meta=242`
 - `kb_taught=100`
-- `stage5_verify.py` execution.
 
 The existing 60-question CSV is also used for base question seeding.
 
