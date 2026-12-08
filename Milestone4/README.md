@@ -324,18 +324,22 @@ The Copilot generates a visual comparison of outlets with the highest number of 
 
 ### 4.2 Multilingual UI Evidence
 
-The following live UI screenshots are documented:
+The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality across Telugu, Hindi, Tamil, French and English.
 
-| Screenshot | Language / Interface |
-|---|---|
-| `lang_telugu_workforce.png` | Telugu Workforce |
-| `lang_telugu_approvals.png` | Telugu Approvals |
-| `lang_hindi_workforce.png` | Hindi Workforce |
-| `lang_hindi_approvals.png` | Hindi Approvals |
-| `lang_tamil_workforce.png` | Tamil Workforce |
-| `lang_french_workforce.png` | French Workforce |
-| `lang_english_workforce.png` | English Workforce |
-| `lang_english_restored.png` | Restored English UI |
+**Telugu**
+![Telugu UI](./evidence/multilingual/telugu.png)
+
+**Hindi**
+![Hindi UI](./evidence/multilingual/hindi.png)
+
+**Tamil**
+![Tamil UI](./evidence/multilingual/tamil.png)
+
+**French**
+![French UI](./evidence/multilingual/french.png)
+
+**English**
+![English UI](./evidence/multilingual/english.png)
 
 ### 4.3 AI Copilot — Live Data Analysis Evidence
 
