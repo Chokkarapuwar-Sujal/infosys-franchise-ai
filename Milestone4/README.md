@@ -173,7 +173,7 @@ docker compose exec franchiseops nvidia-smi
 The following screenshot shows the LITE deployment running on the
 NVIDIA GeForce RTX 2050, with the AI models initialized.
 
-![LITE Mode GPU and Model Status](./evidence/docker/lite-gpu-models.png)
+![LITE Mode GPU and Model Status](./evidence/docker/lite_gpu_models.png)
 
 **Observed status:**
 - GPU: NVIDIA GeForce RTX 2050
@@ -285,17 +285,39 @@ Visual evidence is maintained in the `evidence/` directory.
 
 ### 4.1 Evidence Index
 
-Refer to:
+Refer to the following evidence directories:
 
-- [`evidence/EVIDENCE-INDEX.md`](./evidence/EVIDENCE-INDEX.md)
-- [`evidence/multilingual/`](./evidence/multilingual/)
+- [`evidence/docker/`](./evidence/docker/)
 - [`evidence/copilot/`](./evidence/copilot/)
+- [`evidence/multilingual/`](./evidence/multilingual/)
 
 ### 4.2 Multilingual UI Evidence
 
-The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality across Telugu, Hindi, Tamil, French and English.
+The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality.
 
-**Screenshots:** See [`evidence/multilingual/`](./evidence/multilingual/).
+**Telugu**
+
+![Telugu UI](./evidence/multilingual/Telugu.png)
+
+**Hindi**
+
+![Hindi UI](./evidence/multilingual/Hindi.png)
+
+**Tamil**
+
+![Tamil UI](./evidence/multilingual/Tamil.png)
+
+**Marathi**
+
+![Marathi UI](./evidence/multilingual/Marathi.png)
+
+**French**
+
+![French UI](./evidence/multilingual/French.png)
+
+**English**
+
+![English UI](./evidence/multilingual/English.png)
 
 ### 4.3 AI Copilot — Live Data Analysis Evidence
 
@@ -326,20 +348,33 @@ The Copilot generates a visual comparison of outlets with the highest number of 
 
 The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality across Telugu, Hindi, Tamil, French and English.
 
+### 4.2 Multilingual UI Evidence
+
+The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality.
+
 **Telugu**
-![Telugu UI](./evidence/multilingual/telugu.png)
+
+![Telugu UI](./evidence/multilingual/Telugu.png)
 
 **Hindi**
-![Hindi UI](./evidence/multilingual/hindi.png)
+
+![Hindi UI](./evidence/multilingual/Hindi.png)
 
 **Tamil**
-![Tamil UI](./evidence/multilingual/tamil.png)
+
+![Tamil UI](./evidence/multilingual/Tamil.png)
+
+**Marathi**
+
+![Marathi UI](./evidence/multilingual/Marathi.png)
 
 **French**
-![French UI](./evidence/multilingual/french.png)
+
+![French UI](./evidence/multilingual/French.png)
 
 **English**
-![English UI](./evidence/multilingual/english.png)
+
+![English UI](./evidence/multilingual/English.png)
 
 ### 4.3 AI Copilot — Live Data Analysis Evidence
 
