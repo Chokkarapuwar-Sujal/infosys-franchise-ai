@@ -43,7 +43,7 @@ FranchiseOps AI is packaged using Docker and Docker Compose to provide a consist
 
 | Configuration | Hardware Target | AI Configuration | Verification |
 |---|---|---|---|
-| FULL | NVIDIA Tesla T4 | Qwen2.5-3B, NLLB-200, MiniLM embeddings and cross-encoder reranker | Static configuration PASS; live T4 execution not verified in the documented audit |
+| FULL | NVIDIA Tesla T4 | Qwen2.5-3B, NLLB-200, MiniLM embeddings and cross-encoder reranker | Live T4 execution VERIFIED and PASS |
 | LITE | HP Victus RTX 2050 (4 GB VRAM) | Qwen2.5-0.5B on CPU, NLLB and MiniLM on CUDA, reranker disabled | Live Docker PASS |
 | OFF | CPU-only environment | AI model downloads disabled; SQL, taught Q&A, BM25 RAG and RBAC remain active | Live Docker PASS |
 
@@ -265,16 +265,6 @@ Several reliability, functionality and response-handling improvements were imple
 | UTC lockout display | Added `format_lockout_ist()` | 4/4 IST lockout tests PASS |
 | Colab Cell 74 import failure | Added deterministic `_CAND_DIRS` validation and `init_db()` / `seed_all()` | `verify_cell74_fresh.py` checks 1–11 PASS |
 
-### 3.1 Verification Reports
-
-The following reports and test files provide additional implementation evidence:
-
-- `PHASE_8_FINAL_AUDIT_REPORT.md`
-- `FINAL_IMPLEMENTATION_FREEZE_REPORT.md`
-- `stage5_verify.py`
-- `test_rag_quality_fix.py`
-- `test_data_feed_validation.py`
-- `test_lockout_ist.py`
 
 ---
 
@@ -285,68 +275,15 @@ Visual evidence is maintained in the `evidence/` directory.
 
 ### 4.1 Evidence Index
 
-Refer to the following evidence directories:
+All project screenshots are organized into the following folders:
 
-- [`evidence/docker/`](./evidence/docker/)
-- [`evidence/copilot/`](./evidence/copilot/)
-- [`evidence/multilingual/`](./evidence/multilingual/)
+| Evidence Category | Folder |
+|---|---|
+| Docker and GPU screenshots | `evidence/docker/` |
+| AI Copilot screenshots | `evidence/copilot/` |
+| Multilingual UI screenshots | `evidence/multilingual/` |
 
-### 4.2 Multilingual UI Evidence
-
-The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality.
-
-**Telugu**
-
-![Telugu UI](./evidence/multilingual/Telugu.png)
-
-**Hindi**
-
-![Hindi UI](./evidence/multilingual/Hindi.png)
-
-**Tamil**
-
-![Tamil UI](./evidence/multilingual/Tamil.png)
-
-**Marathi**
-
-![Marathi UI](./evidence/multilingual/Marathi.png)
-
-**French**
-
-![French UI](./evidence/multilingual/French.png)
-
-**English**
-
-![English UI](./evidence/multilingual/English.png)
-
-### 4.3 AI Copilot — Live Data Analysis Evidence
-
-The following screenshots demonstrate the AI Copilot's ability to analyze live franchise outlet data using read-only SQL queries and AI agent insights.
-
-**Outlet Operational Risk Analysis**
-
-The Copilot evaluates outlet performance using sales trends, inventory availability, employee performance, audit compliance and customer satisfaction. It presents operational risk classifications and identifies outlets with the highest number of open support tickets.
-
-![AI Copilot Outlet Operational Risk Analysis](./evidence/copilot/outlet_operational_risk_analysis.png)
-
-**Open Support Tickets by Outlet**
-
-The Copilot generates a visual comparison of outlets with the highest number of open tickets, including critical ticket counts.
-
-![Open Tickets by Outlet Chart](./evidence/copilot/open_tickets_by_outlet.png)
-
-**Observed capabilities:**
-- Live, read-only SQL query execution.
-- Combined insights from five AI agents.
-- Operational risk classification.
-- Identification of outlets with high open-ticket counts.
-- Automatic chart generation.
-- Follow-up questions and CSV export.
-
-
-### 4.2 Multilingual UI Evidence
-
-The application supports 37 languages. Selected screenshots demonstrate multilingual UI functionality across Telugu, Hindi, Tamil, French and English.
+**Note:** Open the `evidence/` folder in the repository to view the screenshots.
 
 ### 4.2 Multilingual UI Evidence
 
@@ -403,21 +340,81 @@ The Copilot generates a visual comparison of outlets with the highest number of 
 
 ---
 
-# 5. Milestone 4 Deliverables
+# 5. Project Structure
 
-The following deliverables are documented in the project directory.
+The FranchiseOps AI Milestone 4 project is organized into modular components for application development, AI-powered operations, data management, Docker deployment and verification.
 
-| Deliverable | File | Status |
-|---|---|---|
-| Master Notebook | `FranchiseOps_Milestone4.ipynb` (84 cells) | Available |
-| Main question dataset | `teach_copilot_questions.csv` (242 questions) | Available |
-| Base taught questions | `taught_questions.csv` (60 questions) | Available |
-| Evidence directory | `evidence/` | Available |
-| Implementation freeze report | `FINAL_IMPLEMENTATION_FREEZE_REPORT.md` | Available |
-| Phase 8 audit report | `PHASE_8_FINAL_AUDIT_REPORT.md` | Available |
-| GitHub readiness report | `GITHUB_READINESS_REPORT.md` | Available |
-| Presentation | PPTX | Not provided |
-| Presentation | PDF | Not provided |
+### Directory Structure
+
+```text
+Milestone4/
+├── app/                       # Application source code
+├── evidence/                  # Project screenshots and verification evidence
+│   ├── copilot/               # AI Copilot screenshots
+│   ├── docker/                # Docker and GPU verification screenshots
+│   └── multilingual/          # Multilingual UI screenshots
+├── FranchiseOps_Milestone4.ipynb
+├── teach_copilot_questions.csv
+├── taught_questions.csv
+├── Dockerfile
+├── docker-compose.yml
+├── docker-compose.gpu.yml
+├── entrypoint.sh
+├── requirements.txt
+├── .dockerignore
+├── .gitignore
+├── .env.example
+└── README.md
+```
+
+### Main Components
+
+| Component | Description |
+|---|---|
+| `app/` | Core application source code and modules |
+| `evidence/` | Docker, Copilot and multilingual screenshots |
+| `FranchiseOps_Milestone4.ipynb` | Main development and implementation notebook |
+| `teach_copilot_questions.csv` | Copilot question dataset |
+| `taught_questions.csv` | Stored taught question-answer records |
+| `Dockerfile` | Defines the application container image |
+| `docker-compose.yml` | Standard Docker deployment configuration |
+| `docker-compose.gpu.yml` | GPU-enabled Docker configuration |
+| `entrypoint.sh` | Container startup initialization |
+| `requirements.txt` | Python dependencies |
+| `.dockerignore` | Excludes unnecessary Docker build files |
+| `.gitignore` | Prevents unwanted files and sensitive data from being committed |
+| `.env.example` | Environment configuration template |
+
+### Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| AI Models | Qwen2.5, NLLB-200 |
+| Embeddings | Sentence Transformers, MiniLM |
+| Retrieval | RAG, BM25 |
+| AI Agents | LangGraph |
+| Containerization | Docker, Docker Compose |
+| GPU Acceleration | NVIDIA CUDA |
+| Development | Jupyter Notebook, Google Colab |
+
+### Application Execution Flow
+
+1. Docker Compose starts the application using the selected execution mode.
+2. The container initializes the backend application.
+3. The application connects to its configured database and knowledge base.
+4. The AI Copilot processes questions using SQL, taught answers, RAG and available AI models.
+5. AI agents analyze franchise operational data and generate insights.
+6. Results are presented through the application interface.
+
+### Deployment Modes
+
+| Mode | Description |
+|---|---|
+| FULL | Full AI model configuration for supported GPU hardware. |
+| LITE | Reduced-resource AI configuration for limited GPU hardware. |
+| OFF | Runs supported application functionality without loading ML models. |
 
 ---
 
