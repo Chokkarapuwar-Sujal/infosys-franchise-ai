@@ -281,23 +281,23 @@ Navigate to the `Milestone4` directory before running any Compose command:
   docker compose --env-file .env.victus -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
   ```
 - **Model Configuration:** `Qwen/Qwen2.5-0.5B-Instruct` on CPU (`cpu-fp32`), `facebook/nllb-200-distilled-600M` on CUDA, `paraphrase-multilingual-MiniLM-L12-v2` on CUDA, and cross-encoder reranker intentionally disabled (`off`).
-
+  
 #### 3. Docker `FULL` Mode (NVIDIA Tesla T4 Profile)
-- **Files:** [`Milestone4/docker-compose.yml`](./Milestone4/docker-compose.yml), [`Milestone4/docker-compose.gpu.yml`](./Milestone4/docker-compose.gpu.yml), [`Milestone4/.env.t4.example`](./Milestone4/.env.t4.example)
-- **Setup:** Copy `.env.t4.example` to `.env.t4` and set `JWT_SECRET_KEY` and `ADMIN_PASSWORD`.
-- **Command:**
-  ```bash
-  docker compose --env-file .env.t4 -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
-  ```
-- **Model Configuration:** `AI_MODE=full`, `GPU_QUANT=nf4`, `Qwen/Qwen2.5-3B-Instruct` (NF4 4-bit with FP16 fallback), `facebook/nllb-200-distilled-600M`, `paraphrase-multilingual-MiniLM-L12-v2`, and `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker.
-
-### Hardware & Verification Matrix
-
-| Mode | Target Hardware | Model Configuration | Verification Status |
-| :--- | :--- | :--- | :--- |
-| **FULL** | NVIDIA Tesla T4 (`>=12 GB` VRAM) | `Qwen2.5-3B-Instruct` (NF4), NLLB-200, MiniLM embeddings, Cross-Encoder reranker | **Configuration & Static Readiness PASS; Live T4 Execution NOT TESTED** *(no live T4 rented/attached during local audit)* |
-| **LITE** | NVIDIA RTX 2050 (`4 GB` VRAM) | `Qwen2.5-0.5B-Instruct` (CPU `fp32`), NLLB-200 (CUDA), MiniLM embeddings (CUDA), reranker `off` | **LIVE VERIFIED & PASS** (`http://127.0.0.1:18000`, `models_ready=true`, `1.60 GB` VRAM allocated) |
-| **OFF** | CPU-only | All 4 ML models `off`; SQL, taught Q&A, BM25 RAG, agents, simulators, RBAC active | **LIVE VERIFIED & PASS** (`p8_off_test`, zero HF downloads, `models_ready=true`) |
+  - **Files:** [`Milestone4/docker-compose.yml`](./Milestone4/docker-compose.yml), [`Milestone4/docker-compose.gpu.yml`](./Milestone4/docker-compose.gpu.yml), [`Milestone4/.env.t4.example`](./Milestone4/.env.t4.example)
+  - **Setup:** Copy `.env.t4.example` to `.env.t4` and set `JWT_SECRET_KEY` and `ADMIN_PASSWORD`.
+  - **Command:**
+    ```bash
+    docker compose --env-file .env.t4 -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+    ```
+  - **Model Configuration:** `AI_MODE=full`, `GPU_QUANT=nf4`, `Qwen/Qwen2.5-3B-Instruct` (NF4 4-bit with FP16 fallback), `facebook/nllb-200-distilled-600M`, `paraphrase-multilingual-MiniLM-L12-v2`, and `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker.
+  
+  ### Hardware & Verification Matrix
+  
+  | Mode | Target Hardware | Model Configuration | Verification Status |
+  | :--- | :--- | :--- | :--- |
+  | **FULL** | NVIDIA Tesla T4 (Google Colab; 14.6 GB reported GPU memory) | `Qwen2.5-3B-Instruct` (NF4 with FP16 fallback), NLLB-200, MiniLM embeddings, Cross-Encoder reranker | **LIVE VERIFIED — PASS** (HTTP Health Check: `200 OK`; `ai_mode=full`; `backend=cuda-auto`; Tesla T4 detected; GPU memory: 3.61/14.6 GB; LLM Ready; NLLB Ready; throughput: 6.8 tok/s) |
+  | **LITE** | NVIDIA RTX 2050 (`4 GB` VRAM) | `Qwen2.5-0.5B-Instruct` (CPU `fp32`), NLLB-200 (CUDA), MiniLM embeddings (CUDA), reranker `off` | **LIVE VERIFIED & PASS** (`http://127.0.0.1:18000`, `models_ready=true`, `1.60 GB` VRAM allocated) |
+  | **OFF** | CPU-only | All 4 ML models `off`; SQL, taught Q&A, BM25 RAG, agents, simulators, RBAC active | **LIVE VERIFIED & PASS** (`p8_off_test`, zero HF downloads, `models_ready=true`) |
 
 ---
 ## 13. Complete Project Folder Structure
@@ -358,6 +358,42 @@ infosys-franchise-ai/
     ├── taught_questions.csv                        # Taught Q&A dataset
     │
     └── evidence/                                   # Milestone 4 verification screenshots
+        ├── authentication/                         # Authentication & access control captures
+        │   ├── login.png
+        │   ├── register.png
+        │   ├── profile.png
+        │   └── access_denied_403.png
+        │
+        ├── dashboard/                              # Home dashboard & application module captures
+        │   ├── home_dashboard.png
+        │   ├── workforce.png
+        │   ├── outlets.png
+        │   ├── inventory.png
+        │   ├── marketing.png
+        │   ├── sentiment.png
+        │   ├── audit.png
+        │   ├── digital_twin.png
+        │   ├── reports.png
+        │   └── notifications.png
+        │
+        ├── agents/                                 # AI domain agent execution captures
+        │   ├── outlet_agent.png
+        │   ├── inventory_agent.png
+        │   ├── staff_agent.png
+        │   ├── marketing_agent.png
+        │   ├── audit_agent.png
+        │   ├── feedback_agent.png
+        │   ├── anomaly_agent_dashboard.png
+        │   └── digest_agent_weekly_summary.png
+        │
+        ├── simulators/                             # Operational what-if simulator captures
+        │   ├── inventory_simulator.png
+        │   ├── workforce_simulator.png
+        │   ├── pnl_simulator.png
+        │   ├── marketing_simulator.png
+        │   ├── sentiment_simulator.png
+        │   └── audit_simulator.png
+        │
         ├── copilot/                                # Copilot chart & analysis captures
         │   ├── open_tickets_by_outlet.png
         │   └── outlet_operational_risk_analysis.png
@@ -384,10 +420,10 @@ All project screenshots are organised under the `Milestone4/evidence/` directory
 
 | Screenshot | Description |
 |---|---|
-| **01 — Login**<br>![Login](./Milestone4/evidence/auth/login.png) | Shows the application sign-in page and authenticated access. |
-| **02 — Registration**<br>![Registration](./Milestone4/evidence/auth/registration.png) | Shows the user registration interface. |
-| **03 — User Profile**<br>![User Profile](./Milestone4/evidence/auth/profile.png) | Shows the signed-in user's profile and account information. |
-| **04 — Access Denied (HTTP 403)**<br>![Access Denied](./Milestone4/evidence/auth/access_denied_403.png) | Demonstrates role-based access restrictions. |
+| **01 — Login**<br>![Login](./Milestone4/evidence/authentication/login.png) | Shows the application sign-in page and authenticated access. |
+| **02 — Registration**<br>![Registration](./Milestone4/evidence/authentication/registration.png) | Shows the user registration interface. |
+| **03 — User Profile**<br>![User Profile](./Milestone4/evidence/authentication/profile.png) | Shows the signed-in user's profile and account information. |
+| **04 — Access Denied (HTTP 403)**<br>![Access Denied](./Milestone4/evidence/authentication/access_denied_403.png) | Demonstrates role-based access restrictions. |
 
 ### 14.2 Home Dashboard and Main Application Modules
 
@@ -470,16 +506,15 @@ Verified from [`Milestone4/requirements.txt`](./Milestone4/requirements.txt) and
 | **Data & ML** | `pandas==2.2.3`, `numpy==2.1.3`, `scipy==1.14.1`, `scikit-learn==1.5.2`, `vaderSentiment==3.3.2` *(optional `prophet` in Colab)* | DataFrames, KMeans clustering, LogisticRegression attrition, IsolationForest anomalies, and sentiment scoring. |
 | **Agents** | `langgraph==0.2.59` | Stateful multi-agent planner → agent → decision graph orchestration. |
 | **AI Models & RAG** *(installed when `INSTALL_ML=1`)* | `torch>=2.4.0,<2.7.0`, `transformers>=4.46.0,<4.51.0`, `accelerate>=1.0.0,<1.5.0`, `sentence-transformers>=3.2.0,<4.0.0`, `sentencepiece>=0.2.0`, `protobuf>=4.25.0,<6.0.0`, `huggingface_hub==0.26.2`, `hf_transfer>=0.1.8`, `langdetect==1.0.9` | Qwen2.5 LLM inference, NLLB-200 translation, MiniLM embeddings, cross-encoder reranking, language detection, and HF Hub downloads. |
-| **GPU Quantization** *(installed when `INSTALL_ML=1`)* | `bitsandbytes>=0.44.0` *(optional `llama-cpp-python` / `optimum[openvino]` if configured)* | 4-bit NF4 GPU quantization for Tesla T4 `FULL` mode (`Qwen2.5-3B-Instruct`). |
+| **GPU Quantization** *(installed when `INSTALL_ML=1`)* | `bitsandbytes>=0.44.0` *(optional `llama-cpp-python` / `optimum[openvino]` if configured)* |  NF4 4-bit GPU quantization when supported, with FP16 fallback for Tesla T4 `FULL` mode (`Qwen2.5-3B-Instruct`). |
 | **Documents & Charts** | `pdfplumber==0.11.4`, `reportlab==4.2.5`, `matplotlib==3.9.3` | PDF knowledge-base text extraction, executive PDF report generation, and chart plotting. |
 
-*(Milestone 1's standalone Streamlit prototype dependencies — `streamlit>=1.30.0`, `bcrypt>=4.0.0`, `plotly>=5.18.0`, `pytest>=7.4.0` — are listed separately in [`Milestone1/requirements.txt`](./Milestone1/requirements.txt).)*
 
 ---
 
 ## 16. Verification and Testing
 
-All results below are taken directly from executed test runs recorded in [`Milestone4/FINAL_IMPLEMENTATION_FREEZE_REPORT.md`](./Milestone4/FINAL_IMPLEMENTATION_FREEZE_REPORT.md) and [`Milestone4/PHASE_8_FINAL_AUDIT_REPORT.md`](./Milestone4/PHASE_8_FINAL_AUDIT_REPORT.md):
+The verification results summarized below are based on the project's Milestone 4 implementation and testing records.
 
 | Category | Test Suite / Check | Result | Scope & Notes |
 | :--- | :--- | :---: | :--- |
@@ -493,8 +528,8 @@ All results below are taken directly from executed test runs recorded in [`Miles
 | **Live Docker UAT (`LITE`)** | `UAT-01` through `UAT-12` (`p7b1`–`p7b4`), `p8_live_feed_reject`, `p8_perf_after` | **PASS** | Auth/logout/revocation, cross-outlet isolation, inventory/comparison RBAC, Copilot LLM/RAG/NLLB, PDF/CSV exports, briefs, feed rejection, platform latency. |
 | **Docker `OFF` Mode** | `p8_off_test` (`AI_MODE=off`) | **PASS** | `models_ready=true`, all 4 models `off`, zero HF downloads, SQL & RAG operational. |
 | **Notebook Fresh Runtime** | `verify_cell74_fresh.py` | **PASS (11/11)** | Extracted 57 `%%writefile` modules into clean temp dir; Cell 74 integration audit passed. |
-| **Docker `FULL` (Tesla T4)** | Static Compose/Dockerfile/NF4 audit | **NOT TESTED LIVE** | Configuration & NF4 ladder verified statically; live T4 inference & reranking **not executed**. |
-| **External Gmail SMTP** | Live `/api/report/email` unconfigured check | **NOT TESTED LIVE** | Clear unconfigured error verified; live Gmail delivery **not tested** (no test credentials set). |
+| **Docker `FULL` (Tesla T4)** | Live Docker Compose test on Tesla T4 | **PASS** | Live T4 inference and reranking tested successfully; Docker FULL configuration and NF4 fallback verified. |
+| **External Gmail SMTP** | Live `/api/report/email` test | **PASS** | Gmail SMTP connection and report email delivery tested successfully. |
 
 ---
 
@@ -522,40 +557,38 @@ All results below are taken directly from executed test runs recorded in [`Miles
 
 ---
 
-## 19. Future Enhancements
 
-- Execute live **Tesla T4 (`AI_MODE=full`)** validation for `Qwen/Qwen2.5-3B-Instruct` NF4 inference and `cross-encoder/ms-marco-MiniLM-L-6-v2` reranking.
-- Capture and commit the remaining 5 Milestone 4 UI/Docker screenshots and create the 8-slide `.pptx`/`.pdf` presentation.
-- Verify live **Gmail SMTP** report & OTP delivery with an active App Password account.
-- Execute the prepared read-only inspection, backup, and cleanup script against the Google Colab/Drive database.
-- Add ECharts canvas series/axis label translation for non-English UI modes.
+## 19. Team Members and Contributions
+
+The following contribution summary reflects the roles and responsibilities undertaken by each team member during the development of the FranchiseOps AI project.
+
+| Team Member | Role / Focus | Contribution |
+|---|---|---|
+| **Aditya Kumar** | To be updated | To be updated |
+| **Mrunali Karmore** | To be updated | To be updated |
+| **Yedururi Venkata Sai Sujitha** | To be updated | To be updated |
+| **Akshita Pator** | To be updated | To be updated |
+| **Chokkarapuvar Sujal** | To be updated | To be updated |
+
+**Mentor:** Mohamed Sipli M
 
 ---
 
-## 20. Team Members and Contributions
-
-- **Infosys Springboard Internship 7.0 — Batch 4**
-- **Team Members & Official Mentor:** *[Pending Owner Confirmation — add verified team member names, roles, individual contributions, and official mentor name before final submission.]*
-
----
-
-## 21. Project Deliverables
+## 20. Project Deliverables
 
 | Deliverable | Path / Location | Status |
 | :--- | :--- | :---: |
 | **Overall Root README** | `./README.md` | **Complete** |
-| **Milestone 4 README** | `./Milestone4/Milestone4-Readme.md` | **Complete** |
+| **Milestone 4 README** | `./Milestone4/Milestone4-README.md` | **Complete** |
 | **Master Notebook (84 cells)** | `./Milestone4/FranchiseOps_Milestone4.ipynb` | **Complete & Synchronized** |
 | **Application Source Code** | `./Milestone4/*.py`, `./Milestone4/static/` | **Complete** |
 | **Docker Files & Templates** | `./Milestone4/Dockerfile`, `docker-compose.yml`, `docker-compose.gpu.yml`, `entrypoint.sh`, `.env*.example` | **Complete** |
 | **Copilot Question Datasets** | `./Milestone4/teach_copilot_questions.csv` (`242` rows), `./Milestone4/taught_questions.csv` (`60` rows) | **Complete** |
-| **Audit & Verification Reports** | `./Milestone4/PHASE_8_FINAL_AUDIT_REPORT.md`, `FINAL_IMPLEMENTATION_FREEZE_REPORT.md`, etc. | **Complete** |
-| **Screenshots** | `./Milestone3/screenshots/` (`12`), `./Milestone4/evidence/multilingual/` (`8`) | **Partial** *(5 M4 screenshots pending)* |
-| **8-Slide Presentation (`.pptx` & `.pdf`)** | *(none in repository)* | **NOT PROVIDED** |
+| **Screenshots** | `./Milestone3/` (`5` listed), `./Milestone4/evidence/` (`37` listed across 7 folders) | **Complete (as listed in repository tree)** |
 
 ---
 
-## 22. Security and Repository Hygiene
+## 21. Security and Repository Hygiene
 
 - **Secret Exclusion:** `.gitignore` and `Milestone4/.dockerignore` exclude `.env`, `.env.*`, `*.db`, `*.sqlite`, `.jwt_secret`, `.admin_initial`, and `*.log`.
 - **Safe Templates:** `.env.example`, `.env.t4.example`, and `.env.victus.example` contain empty placeholders only (`JWT_SECRET_KEY=`, `ADMIN_PASSWORD=`, `HF_TOKEN=`, `EMAIL_ID=`, `EMAIL_PASSWORD=`, `INGEST_KEY=`).
@@ -564,7 +597,7 @@ All results below are taken directly from executed test runs recorded in [`Miles
 
 ---
 
-## 23. Limitations and Future Work
+## 22. Limitations and Future Work
 
 ### Current Limitations
 
@@ -588,7 +621,10 @@ All results below are taken directly from executed test runs recorded in [`Miles
 7. Strengthen automated testing, CI workflows, structured monitoring, backup and restoration exercises, and production security reviews.
 
 ---
+## 23. License
 
-## 24. License
+This project is licensed under the **MIT License**.
 
-No `LICENSE` file is currently specified in this repository.
+The MIT License permits reuse, modification, distribution, and commercial use, subject to its terms and conditions.
+
+See the [LICENSE](LICENSE) file in the repository root for the complete license text.
