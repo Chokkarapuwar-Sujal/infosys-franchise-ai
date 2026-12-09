@@ -25,12 +25,11 @@
 16. [Verification and Testing](#16-verification-and-testing)
 17. [What Was Built](#17-what-was-built)
 18. [Problems Faced and Solutions](#18-problems-faced-and-solutions)
-19. [Future Enhancements](#19-future-enhancements)
-20. [Team Members and Contributions](#20-team-members-and-contributions)
-21. [Project Deliverables](#21-project-deliverables)
-22. [Security and Repository Hygiene](#22-security-and-repository-hygiene)
-23. [Limitations and Future Work](#23-limitations-and-future-work)
-24. [License](#24-license)
+19. [Team Members and Contributions](#19-team-members-and-contributions)
+20. [Project Deliverables](#20-project-deliverables)
+21. [Security and Repository Hygiene](#21-security-and-repository-hygiene)
+22. [Limitations and Future Work](#22-limitations-and-future-work)
+23. [License](#23-license)
 
 ---
 
