@@ -176,7 +176,7 @@ FranchiseOps AI implements dual-layer Role-Based Access Control (RBAC): `Milesto
 
   ---
 
-  ## 9. System Architecture
+## 9. System Architecture
 
 ```mermaid
 flowchart LR
