@@ -473,8 +473,8 @@ All project screenshots are organised under the `Milestone4/evidence/` directory
 
 | Screenshot | Description |
 |---|---|
-| **34 — Open Tickets by Outlet**<br>![Open Tickets by Outlet](./Milestone4/evidence/copilot/open_tickets_by_outlet.png) | Demonstrates a Copilot-generated operational chart. |
-| **35 — Outlet Operational Risk Analysis**<br>![Outlet Operational Risk Analysis](./Milestone4/evidence/copilot/outlet_operational_risk_analysis.png) | Demonstrates outlet-level operational risk analysis. |
+| **34 — Outlet Operational Risk Analysis**<br>![Outlet Operational Risk Analysis](./Milestone4/evidence/copilot/outlet_operational_risk_analysis.png) | Demonstrates outlet-level operational risk analysis. |
+| **35 — Open Tickets by Outlet**<br>![Open Tickets by Outlet](./Milestone4/evidence/copilot/open_tickets_by_outlet.png) | Demonstrates a Copilot-generated operational chart. |
 
 ### 14.6 Docker and GPU Verification
 
