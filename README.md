@@ -464,7 +464,7 @@ All project screenshots are organised under the `Milestone4/evidence/` directory
 |---|---|
 | **28 — Inventory Simulator**<br>![Inventory Simulator](./Milestone4/evidence/simulators/inventory.png) | Shows inventory scenario inputs and simulation results. |
 | **29 — Workforce Simulator**<br>![Workforce Simulator](./Milestone4/evidence/simulators/workforce.png) | Shows staffing scenarios and workforce impact. |
-| **30 — Outlet P&L Simulator**<br>![P&L Simulator](./Milestone4/evidence/simulators/pnl.png) | Shows financial scenario inputs and projected outcomes. |
+| **30 — Outlet P&L Simulator**<br>![P&L Simulator](./Milestone4/evidence/simulators/outlet_pnl.png) | Shows financial scenario inputs and projected outcomes. |
 | **31 — Marketing Simulator**<br>![Marketing Simulator](./Milestone4/evidence/simulators/marketing.png) | Shows marketing budget scenarios and projected results. |
 | **32 — Sentiment Simulator**<br>![Sentiment Simulator](./Milestone4/evidence/simulators/sentiment.png) | Shows customer sentiment scenarios and projected effects. |
 | **33 — Audit Simulator**<br>![Audit Simulator](./Milestone4/evidence/simulators/audit.png) | Shows audit scenarios and compliance projections. |
