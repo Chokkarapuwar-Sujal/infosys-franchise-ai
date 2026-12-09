@@ -549,11 +549,11 @@ Ensure that safe environment templates such as `.env.example` contain placeholde
 
 | Team Member | Role / Focus | Contribution |
 |---|---|---|
-| Aditya Kumar | To be updated | To be updated |
-| Mrunali Karmore | To be updated | To be updated |
-| Yedururi Venkata Sai Sujitha | To be updated | To be updated |
-| Akshita Pator | To be updated | To be updated |
-| Chokkarapuvar Sujal | To be updated | To be updated |
+| Aditya Kumar | UI / Frontend Development & GitHub Repository Management | Worked on the frontend interface, UI development, and GitHub repository management. |
+| Mrunali Kamore | RAG Integration & Knowledge Base | Worked on RAG integration and knowledge base development. |
+| Yedururi Venkata Sai Sujita | PowerPoint Presentation | Prepared and organized the project presentation and its slide content. |
+| Akshita Pator | Testing, Question Feeding & Documentation | Worked on application testing, Copilot question feeding, and project documentation. |
+| Chokkarapuwar Sujal | Docker Integration, CPU/GPU Optimization & Copilot Tuning | Worked on Docker integration, CPU/GPU model optimization, and AI Copilot tuning. |
 
 ---
 
