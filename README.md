@@ -360,12 +360,14 @@ infosys-franchise-ai/
     └── evidence/                                   # Milestone 4 verification screenshots
         ├── authentication/                         # Authentication & access control captures
         │   ├── login.png
-        │   ├── register.png
+        │   ├── registration.png
         │   ├── profile.png
         │   └── access_denied_403.png
         │
         ├── dashboard/                              # Home dashboard & application module captures
-        │   ├── home_dashboard.png
+        │   ├── home.png
+        │   ├── copilot.png
+        │   ├── approvals.png
         │   ├── workforce.png
         │   ├── outlets.png
         │   ├── inventory.png
@@ -374,7 +376,10 @@ infosys-franchise-ai/
         │   ├── audit.png
         │   ├── digital_twin.png
         │   ├── reports.png
-        │   └── notifications.png
+        │   ├── notifications.png
+        │   ├── live_map.png
+        │   ├── data_feed.png
+        │   └── admin.png
         │
         ├── agents/                                 # AI domain agent execution captures
         │   ├── outlet_agent.png
@@ -389,7 +394,7 @@ infosys-franchise-ai/
         ├── simulators/                             # Operational what-if simulator captures
         │   ├── inventory_simulator.png
         │   ├── workforce_simulator.png
-        │   ├── pnl_simulator.png
+        │   ├── outlet_pnl_simulator.png
         │   ├── marketing_simulator.png
         │   ├── sentiment_simulator.png
         │   └── audit_simulator.png
@@ -449,25 +454,25 @@ All project screenshots are organised under the `Milestone4/evidence/` directory
 
 | Screenshot | Description |
 |---|---|
-| **20 — Outlet Agent**<br>![Outlet Agent](./Milestone4/evidence/agents/outlet.png) | Shows outlet performance analysis and operational health. |
-| **21 — Inventory Agent**<br>![Inventory Agent](./Milestone4/evidence/agents/inventory.png) | Shows stock monitoring and inventory risk analysis. |
-| **22 — Staff Agent**<br>![Staff Agent](./Milestone4/evidence/agents/staff.png) | Shows workforce and staffing analysis. |
-| **23 — Marketing Agent**<br>![Marketing Agent](./Milestone4/evidence/agents/marketing.png) | Shows campaign and marketing performance analysis. |
-| **24 — Audit Agent**<br>![Audit Agent](./Milestone4/evidence/agents/audit.png) | Shows compliance and inspection analysis. |
-| **25 — Feedback Agent**<br>![Feedback Agent](./Milestone4/evidence/agents/feedback.png) | Shows customer feedback and sentiment analysis. |
-| **26 — Anomaly Agent**<br>![Anomaly Agent](./Milestone4/evidence/agents/anomaly.png) | Shows operational anomaly detection results. |
-| **27 — Digest Agent**<br>![Digest Agent](./Milestone4/evidence/agents/digest.png) | Shows consolidated operational summaries. |
+| **20 — Outlet Agent**<br>![Outlet Agent](./Milestone4/evidence/agents/outlet_agent.png) | Shows outlet performance analysis and operational health. |
+| **21 — Inventory Agent**<br>![Inventory Agent](./Milestone4/evidence/agents/inventory_agent.png) | Shows stock monitoring and inventory risk analysis. |
+| **22 — Staff Agent**<br>![Staff Agent](./Milestone4/evidence/agents/staff_agent.png) | Shows workforce and staffing analysis. |
+| **23 — Marketing Agent**<br>![Marketing Agent](./Milestone4/evidence/agents/marketing_agent.png) | Shows campaign and marketing performance analysis. |
+| **24 — Audit Agent**<br>![Audit Agent](./Milestone4/evidence/agents/audit_agent.png) | Shows compliance and inspection analysis. |
+| **25 — Feedback Agent**<br>![Feedback Agent](./Milestone4/evidence/agents/feedback_agent.png) | Shows customer feedback and sentiment analysis. |
+| **26 — Anomaly Agent**<br>![Anomaly Agent](./Milestone4/evidence/agents/anomaly_agent_dashboard.png) | Shows operational anomaly detection results. |
+| **27 — Digest Agent**<br>![Digest Agent](./Milestone4/evidence/agents/digest_agent_weekly_summary.png) | Shows consolidated operational summaries. |
 
 ### 14.4 Operational Simulator Screenshots
 
 | Screenshot | Description |
 |---|---|
-| **28 — Inventory Simulator**<br>![Inventory Simulator](./Milestone4/evidence/simulators/inventory.png) | Shows inventory scenario inputs and simulation results. |
-| **29 — Workforce Simulator**<br>![Workforce Simulator](./Milestone4/evidence/simulators/workforce.png) | Shows staffing scenarios and workforce impact. |
-| **30 — Outlet P&L Simulator**<br>![P&L Simulator](./Milestone4/evidence/simulators/outlet_pnl.png) | Shows financial scenario inputs and projected outcomes. |
-| **31 — Marketing Simulator**<br>![Marketing Simulator](./Milestone4/evidence/simulators/marketing.png) | Shows marketing budget scenarios and projected results. |
-| **32 — Sentiment Simulator**<br>![Sentiment Simulator](./Milestone4/evidence/simulators/sentiment.png) | Shows customer sentiment scenarios and projected effects. |
-| **33 — Audit Simulator**<br>![Audit Simulator](./Milestone4/evidence/simulators/audit.png) | Shows audit scenarios and compliance projections. |
+| **28 — Inventory Simulator**<br>![Inventory Simulator](./Milestone4/evidence/simulators/inventory_simulator.png) | Shows inventory scenario inputs and simulation results. |
+| **29 — Workforce Simulator**<br>![Workforce Simulator](./Milestone4/evidence/simulators/workforce_simulator.png) | Shows staffing scenarios and workforce impact. |
+| **30 — Outlet P&L Simulator**<br>![P&L Simulator](./Milestone4/evidence/simulators/outlet_pnl_simulator.png) | Shows financial scenario inputs and projected outcomes. |
+| **31 — Marketing Simulator**<br>![Marketing Simulator](./Milestone4/evidence/simulators/marketing_simulator.png) | Shows marketing budget scenarios and projected results. |
+| **32 — Sentiment Simulator**<br>![Sentiment Simulator](./Milestone4/evidence/simulators/sentiment_simulator.png) | Shows customer sentiment scenarios and projected effects. |
+| **33 — Audit Simulator**<br>![Audit Simulator](./Milestone4/evidence/simulators/audit_simulator.png) | Shows audit scenarios and compliance projections. |
 
 ### 14.5 AI Copilot and Operational Analysis
 
