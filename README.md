@@ -569,11 +569,11 @@ The following contribution summary reflects the roles and responsibilities under
 
 | Team Member | Role / Focus | Contribution |
 |---|---|---|
-| **Aditya Kumar** | To be updated | To be updated |
-| **Mrunali Karmore** | To be updated | To be updated |
-| **Yedururi Venkata Sai Sujitha** | To be updated | To be updated |
-| **Akshita Pator** | To be updated | To be updated |
-| **Chokkarapuvar Sujal** | To be updated | To be updated |
+| **Aditya Kumar** | UI / Frontend Development & GitHub Repository Management | Worked on the frontend interface, user interface development, application screen integration, and GitHub repository management. |
+| **Mrunali Karmore** | RAG Integration & Knowledge Base | Worked on RAG integration and knowledge base development, supporting document-based information retrieval for the AI Copilot. |
+| **Yedururi Venkata Sai Sujitha** |PowerPoint Presentation | Prepared and organized the project presentation, covering the problem statement, proposed solution, architecture, technology stack, and project outcomes. |
+| **Akshita Pator** | Testing, Question Feeding & Documentation | Worked on application testing, feeding questions to the AI Copilot, evaluating responses, and project documentation. |
+| **Chokkarapuwar Sujal** | Backend Development, Docker Integration, CPU/GPU Optimization & AI Copilot Tuning | Developed the Admin Dashboard and Profile backend. Worked on Docker integration and deployment, CPU/GPU model optimization, and AI Copilot tuning. |
 
 **Mentor:** Mohamed Sipli M
 
